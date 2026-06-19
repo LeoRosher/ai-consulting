@@ -1,0 +1,61 @@
+---
+import SectionTitle from '../ui/SectionTitle.astro';
+
+const stories = [
+  {
+    company: "Empresa Logística",
+    before: "Procesamiento manual de guías (4 horas diarias).",
+    after: "Extracción automática con IA (20 minutos).",
+    metric: "90% menos tiempo"
+  },
+  {
+    company: "Agencia Inmobiliaria",
+    before: "Respuestas manuales a leads de portales.",
+    after: "Agente IA califica y agenda visitas 24/7.",
+    metric: "3x más visitas agendadas"
+  },
+  {
+    company: "Clínica Dental",
+    before: "Recepcionista colapsada confirmando citas.",
+    after: "Bot de WhatsApp confirma y reprograma.",
+    metric: "0% ausencias no avisadas"
+  }
+];
+---
+
+<section id="testimonios" class="py-20 lg:py-32 relative bg-slate-50 border-y border-slate-200">
+  <div class="container mx-auto px-4 md:px-6">
+    <SectionTitle 
+      title="Casos de éxito reales" 
+      subtitle="No es ciencia ficción, son resultados de negocios operando hoy."
+    />
+    
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mt-16 max-w-6xl mx-auto">
+      {stories.map(story => (
+        <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm hover:border-brand-300 hover:shadow-md transition-all duration-300 group">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center text-slate-700 font-bold border border-slate-300">
+              {story.company.charAt(0)}
+            </div>
+            <h4 class="text-lg font-bold text-slate-900">{story.company}</h4>
+          </div>
+          
+          <div class="space-y-4 mb-8">
+            <div>
+              <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-1">Antes</span>
+              <p class="text-slate-500 text-sm line-through decoration-red-400">{story.before}</p>
+            </div>
+            <div class="pt-2 border-t border-slate-100">
+              <span class="text-xs font-semibold text-accent-600 uppercase tracking-wider block mb-1">Después</span>
+              <p class="text-slate-800 text-sm font-medium">{story.after}</p>
+            </div>
+          </div>
+          
+          <div class="mt-auto inline-flex items-center px-4 py-2 rounded-full bg-brand-50 text-brand-700 text-sm font-bold border border-brand-200 group-hover:bg-brand-100 transition-colors">
+            🚀 {story.metric}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

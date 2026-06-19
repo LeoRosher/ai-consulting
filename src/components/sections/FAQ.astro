@@ -1,0 +1,92 @@
+---
+import SectionTitle from '../ui/SectionTitle.astro';
+import AccordionItem from '../ui/AccordionItem.astro';
+
+const faqs = [
+  {
+    q: "¿Necesito conocimientos técnicos?",
+    a: "No. Nosotros nos encargamos de todo el desarrollo, configuración e integración. Te entregamos soluciones listas para usar, con interfaces amigables que tu equipo ya sabe manejar (como WhatsApp o tu CRM actual)."
+  },
+  {
+    q: "¿La IA reemplazará a mis empleados?",
+    a: "El objetivo no es reemplazar, sino potenciar. La IA se encarga de las tareas repetitivas y aburridas, liberando tiempo para que tu equipo se enfoque en lo que realmente aporta valor: estrategia, creatividad y relaciones humanas."
+  },
+  {
+    q: "¿Cuánto cuesta implementar una solución?",
+    a: "Depende de la complejidad, pero nuestros proyectos suelen tener un retorno de inversión (ROI) positivo en los primeros 3 a 6 meses, gracias al ahorro en horas de trabajo y al aumento en conversiones."
+  },
+  {
+    q: "¿Cuánto tarda un proyecto?",
+    a: "Las automatizaciones simples pueden estar listas en 1 o 2 semanas. Proyectos más complejos con agentes personalizados y múltiples integraciones pueden tomar entre 4 y 8 semanas."
+  },
+  {
+    q: "¿Puedo integrar mis sistemas actuales?",
+    a: "Sí, nos conectamos a través de APIs con la mayoría del software moderno (CRMs, ERPs, Google Workspace, bases de datos, etc.) para que la IA lea y escriba donde lo necesites."
+  },
+  {
+    q: "¿Qué soporte ofrecen?",
+    a: "Ofrecemos soporte técnico continuo, mantenimiento de los agentes, actualizaciones de modelos y monitoreo proactivo para asegurar que todo funcione sin interrupciones."
+  }
+];
+---
+
+<section id="faq" class="py-20 lg:py-32 relative bg-white">
+  <div class="container mx-auto px-4 md:px-6">
+    <SectionTitle 
+      title="Preguntas Frecuentes" 
+      subtitle="Resolvemos tus dudas sobre la implementación de IA en tu negocio."
+    />
+    
+    <div class="max-w-3xl mx-auto mt-16 bg-white shadow-lg rounded-3xl p-6 md:p-10 border border-slate-200">
+      <div class="accordion-group">
+        {faqs.map(faq => (
+          <AccordionItem question={faq.q} answer={faq.a} />
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Simple Accordion Logic
+  const items = document.querySelectorAll('.accordion-item');
+  
+  items.forEach(item => {
+    const btn = item.querySelector('.accordion-button');
+    const content = item.querySelector('.accordion-content') as HTMLElement;
+    const icon = item.querySelector('.accordion-icon');
+    
+    btn?.addEventListener('click', () => {
+      const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+      
+      // Close all others
+      items.forEach(otherItem => {
+        if (otherItem !== item) {
+          const otherBtn = otherItem.querySelector('.accordion-button');
+          const otherContent = otherItem.querySelector('.accordion-content') as HTMLElement;
+          const otherIcon = otherItem.querySelector('.accordion-icon');
+          
+          otherBtn?.setAttribute('aria-expanded', 'false');
+          otherContent.style.maxHeight = '0px';
+          otherContent.classList.remove('opacity-100');
+          otherContent.classList.add('opacity-0');
+          otherIcon?.classList.remove('rotate-180');
+        }
+      });
+      
+      if (!isExpanded) {
+        btn.setAttribute('aria-expanded', 'true');
+        content.style.maxHeight = content.scrollHeight + 'px';
+        content.classList.remove('opacity-0');
+        content.classList.add('opacity-100');
+        icon?.classList.add('rotate-180');
+      } else {
+        btn.setAttribute('aria-expanded', 'false');
+        content.style.maxHeight = '0px';
+        content.classList.remove('opacity-100');
+        content.classList.add('opacity-0');
+        icon?.classList.remove('rotate-180');
+      }
+    });
+  });
+</script>

@@ -1,0 +1,13 @@
+---
+interface Props {
+  icon?: string;
+  class?: string;
+}
+
+const { icon, class: className = '' } = Astro.props;
+---
+
+<div class={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-slate-200 text-sm font-medium text-slate-700 shadow-sm ${className}`}>
+  {icon && <span class="text-brand-500">{icon}</span>}
+  <slot />
+</div>

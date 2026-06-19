@@ -1,0 +1,87 @@
+---
+import SectionTitle from '../ui/SectionTitle.astro';
+
+const metrics = [
+  { value: "24/7", label: "Disponibilidad" },
+  { value: "+40%", label: "Productividad" },
+  { value: "-70%", label: "Tareas repetitivas" },
+  { value: "ROI", label: "Medible en meses" }
+];
+
+const leftBenefits = [
+  "Menos tareas manuales y rutinarias",
+  "Reducción drástica de errores humanos",
+  "Menores costos operativos fijos",
+  "Escalabilidad sin fricciones"
+];
+
+const rightBenefits = [
+  "Más oportunidades de ventas cerradas",
+  "Respuestas inmediatas a clientes",
+  "Mayor productividad por empleado",
+  "Datos estructurados para decisiones"
+];
+---
+
+<section id="beneficios" class="py-20 lg:py-32 relative overflow-hidden bg-white">
+  <!-- Decorative background elements -->
+  <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-brand-50/50 to-transparent pointer-events-none"></div>
+  
+  <div class="container mx-auto px-4 md:px-6 relative z-10">
+    <SectionTitle 
+      title="Beneficios para tu empresa" 
+      subtitle="La automatización inteligente transforma los costos en inversión y el tiempo en crecimiento."
+    />
+    
+    <!-- Big Numbers -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-20 max-w-5xl mx-auto">
+      {metrics.map(metric => (
+        <div class="bg-white rounded-2xl p-6 text-center border border-slate-200 shadow-sm hover:border-brand-300 transition-colors">
+          <div class="text-4xl lg:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-br from-brand-600 to-brand-400 mb-2">{metric.value}</div>
+          <div class="text-sm md:text-base font-medium text-slate-500 uppercase tracking-wide">{metric.label}</div>
+        </div>
+      ))}
+    </div>
+    
+    <!-- Two Column Layout -->
+    <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-8 lg:gap-16">
+      
+      <div class="bg-white rounded-3xl p-8 lg:p-10 border border-slate-200 shadow-md relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-2 h-full bg-gradient-to-b from-red-400 to-orange-400"></div>
+        <h3 class="text-2xl font-bold text-slate-900 mb-8 flex items-center gap-3">
+          <svg class="w-6 h-6 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6" /></svg>
+          Lo que dejas atrás
+        </h3>
+        <ul class="space-y-5">
+          {leftBenefits.map(benefit => (
+            <li class="flex items-center gap-4 text-slate-700 text-lg">
+              <span class="flex-shrink-0 w-8 h-8 rounded-full bg-red-50 flex items-center justify-center text-red-500">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4" /></svg>
+              </span>
+              {benefit}
+            </li>
+          ))}
+        </ul>
+      </div>
+      
+      <div class="bg-white rounded-3xl p-8 lg:p-10 border border-slate-200 shadow-md relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-2 h-full bg-gradient-to-b from-green-400 to-emerald-400"></div>
+        <h3 class="text-2xl font-bold text-slate-900 mb-8 flex items-center gap-3">
+          <svg class="w-6 h-6 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+          Lo que ganas
+        </h3>
+        <ul class="space-y-5">
+          {rightBenefits.map(benefit => (
+            <li class="flex items-center gap-4 text-slate-700 text-lg">
+              <span class="flex-shrink-0 w-8 h-8 rounded-full bg-green-50 flex items-center justify-center text-green-500">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" /></svg>
+              </span>
+              {benefit}
+            </li>
+          ))}
+        </ul>
+      </div>
+      
+    </div>
+  </div>
+</section>

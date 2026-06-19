@@ -1,0 +1,132 @@
+---
+import Button from '../ui/Button.astro';
+
+const navItems = [
+  { name: 'Problemas', href: '#problemas' },
+  { name: 'Soluciones', href: '#soluciones' },
+  { name: 'Casos', href: '#casos' },
+  { name: 'Cómo Trabajamos', href: '#proceso' },
+  { name: 'Beneficios', href: '#beneficios' },
+  { name: 'FAQ', href: '#faq' },
+];
+---
+
+<header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 glass-panel border-b-transparent">
+  <div class="container mx-auto px-4 md:px-6">
+    <div class="flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2 group">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-500 to-accent-400 flex items-center justify-center text-white font-bold text-xl shadow-md group-hover:shadow-brand-500/30 transition-shadow">
+          AI
+        </div>
+        <span class="text-xl font-bold tracking-tight text-slate-900 group-hover:text-brand-600 transition-colors">
+          Consulting
+        </span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-1 bg-white/80 backdrop-blur-md rounded-full px-2 py-1 border border-slate-200 shadow-sm">
+        {navItems.map(item => (
+          <a 
+            href={item.href} 
+            class="nav-link px-4 py-2 text-sm font-medium text-slate-600 hover:text-brand-600 hover:bg-slate-50 rounded-full transition-all duration-300"
+          >
+            {item.name}
+          </a>
+        ))}
+      </nav>
+
+      <!-- CTA -->
+      <div class="hidden md:flex items-center">
+        <Button href="#contacto" variant="primary" size="sm">
+          Solicitar diagnóstico
+        </Button>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" class="lg:hidden p-2 text-slate-600 hover:text-slate-900 focus:outline-none">
+        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Nav -->
+  <div id="mobile-menu" class="lg:hidden absolute top-full left-0 right-0 bg-white border-b border-slate-200 hidden flex-col py-4 px-4 shadow-xl origin-top transition-transform duration-300 scale-y-0 opacity-0">
+    <nav class="flex flex-col gap-2">
+      {navItems.map(item => (
+        <a 
+          href={item.href} 
+          class="mobile-nav-link block px-4 py-3 text-base font-medium text-slate-600 hover:text-brand-600 hover:bg-slate-50 rounded-lg transition-colors"
+        >
+          {item.name}
+        </a>
+      ))}
+      <div class="pt-4 mt-2 border-t border-slate-100">
+        <Button href="#contacto" variant="primary" class="w-full">
+          Solicitar diagnóstico
+        </Button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  // Mobile Menu Toggle
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+  btn?.addEventListener('click', () => {
+    const isHidden = menu?.classList.contains('hidden');
+    if (isHidden) {
+      menu?.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        menu?.classList.remove('scale-y-0', 'opacity-0');
+      });
+    } else {
+      menu?.classList.add('scale-y-0', 'opacity-0');
+      setTimeout(() => menu?.classList.add('hidden'), 300);
+    }
+  });
+
+  mobileLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      menu?.classList.add('scale-y-0', 'opacity-0');
+      setTimeout(() => menu?.classList.add('hidden'), 300);
+    });
+  });
+
+  // Scroll Spy and Header Background
+  const header = document.getElementById('main-header');
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      header?.classList.add('border-b-slate-200', 'shadow-sm');
+      header?.classList.remove('border-b-transparent');
+    } else {
+      header?.classList.remove('border-b-slate-200', 'shadow-sm');
+      header?.classList.add('border-b-transparent');
+    }
+
+    let current = '';
+    sections.forEach(section => {
+      const sectionTop = (section as HTMLElement).offsetTop;
+      if (scrollY >= (sectionTop - 200)) {
+        current = section.getAttribute('id') || '';
+      }
+    });
+
+    navLinks.forEach(link => {
+      link.classList.remove('text-brand-600', 'bg-slate-50');
+      link.classList.add('text-slate-600');
+      if (link.getAttribute('href') === `#${current}`) {
+        link.classList.remove('text-slate-600');
+        link.classList.add('text-brand-600', 'bg-slate-50');
+      }
+    });
+  });
+</script>

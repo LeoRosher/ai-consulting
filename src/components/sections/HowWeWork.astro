@@ -1,0 +1,59 @@
+---
+import SectionTitle from '../ui/SectionTitle.astro';
+
+const steps = [
+  {
+    num: "01",
+    title: "Diagnóstico",
+    desc: "Analizamos tus procesos actuales y detectamos oportunidades clave de mejora."
+  },
+  {
+    num: "02",
+    title: "Diseño",
+    desc: "Definimos la arquitectura y solución de IA ideal para tus necesidades."
+  },
+  {
+    num: "03",
+    title: "Implementación",
+    desc: "Construimos, entrenamos e integramos los agentes en tus sistemas."
+  },
+  {
+    num: "04",
+    title: "Optimización",
+    desc: "Medimos los resultados y mejoramos continuamente el rendimiento."
+  }
+];
+---
+
+<section id="proceso" class="py-20 lg:py-32 relative bg-slate-50 border-y border-slate-200">
+  <div class="container mx-auto px-4 md:px-6">
+    <SectionTitle 
+      title="Implementar IA no tiene que ser complicado" 
+      subtitle="Nuestro proceso está diseñado para ser ágil, transparente y orientado a resultados."
+    />
+    
+    <div class="mt-20 relative">
+      <!-- Continuous Line (Desktop) -->
+      <div class="hidden lg:block absolute top-12 left-[10%] right-[10%] h-0.5 bg-gradient-to-r from-transparent via-brand-200 to-transparent"></div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 relative z-10">
+        {steps.map((step, i) => (
+          <div class="relative flex flex-col items-center text-center group">
+            <!-- Number Circle -->
+            <div class="w-24 h-24 rounded-full bg-white border-2 border-slate-200 flex items-center justify-center mb-8 relative z-10 group-hover:border-brand-400 group-hover:shadow-[0_0_30px_rgba(59,130,246,0.1)] transition-all duration-500">
+              <span class="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-b from-brand-600 to-brand-400">{step.num}</span>
+              
+              <!-- Connection Line (Mobile) -->
+              {i < steps.length - 1 && (
+                <div class="lg:hidden absolute top-full left-1/2 w-0.5 h-16 bg-gradient-to-b from-brand-300 to-transparent -translate-x-1/2"></div>
+              )}
+            </div>
+            
+            <h3 class="text-xl font-bold text-slate-900 mb-4">{step.title}</h3>
+            <p class="text-slate-600 leading-relaxed max-w-xs">{step.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

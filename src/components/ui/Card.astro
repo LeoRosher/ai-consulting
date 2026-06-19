@@ -1,0 +1,22 @@
+---
+interface Props {
+  class?: string;
+  hoverEffect?: boolean;
+}
+
+const { class: className = '', hoverEffect = false } = Astro.props;
+
+const baseClasses = "glass-card rounded-2xl p-6 md:p-8 overflow-hidden relative";
+const hoverClasses = hoverEffect ? "transition-all duration-500 hover:shadow-2xl hover:-translate-y-1 hover:border-brand-500/30 group" : "";
+
+const classes = `${baseClasses} ${hoverClasses} ${className}`;
+---
+
+<div class={classes}>
+  {hoverEffect && (
+    <div class="absolute inset-0 bg-gradient-to-br from-brand-50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+  )}
+  <div class="relative z-10">
+    <slot />
+  </div>
+</div>
